@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Educational Webinars & Workshops - Professional Learning Platform</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --success-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --primary-color: #5a67d8;
+            --secondary-color: #4c51bf;
+            --success-color: #48bb78;
+            --danger-color: #f56565;
+            --warning-color: #ed8936;
+            --dark-color: #2d3748;
+            --light-color: #f7fafc;
+            --glass-bg: rgba(255, 255, 255, 0.25);
+            --shadow-lg: 0 20px 25px -5px rgba(0, 0,0, 0.1), 0 10px 10px -5px rgba(0, 0,0, 0.04);
+            --shadow-xl: 0 25px 50px -12px rgba(0, 0,0, 0.25);
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.7;
+            color: var(--dark-color);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        .glass-effect {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+        }
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        .animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+        .bg-circle {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+            animation: float 20s infinite linear;
+        }
+        .bg-circle:nth-child(1) { width: 80px; height: 80px; top: 10%; left: 10%; animation-delay: 0s; }
+        .bg-circle:nth-child(2) { width: 120px; height: 120px; top: 60%; right: 10%; animation-delay: 6s; }
+        .bg-circle:nth-child(3) { width: 60px; height: 60px; bottom: 20%; left: 20%; animation-delay: 12s; }
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+            100% { transform: translateY(0px) rotate(360deg); }
+        }
+        header {
+            background: var(--glass-effect);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow-lg);
+        }
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        .logo i {
+            font-size: 2.5rem;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        nav a {
+            color: var(--dark-color);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        nav a::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 3px;
+            background: var(--primary-gradient);
+            transition: all 0.3s ease;
+            border-radius: 2px;
+        }
+        nav a:hover {
+            background: rgba(255,255,255,0.5);
+            transform: translateY(-2px);
+        }
+        nav a:hover::before {
+            width: 100%;
+            left: 0;
+        }
+        .hero {
+            text-align: center;
+            padding: 6rem 0 4rem;
+            color: white;
+            position: relative;
+        }
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            text-shadow: 0 10px 20px rgba(0,0,0,0.3);
+            animation: fadeInUp 1s ease;
+        }
+        .hero-subtitle {
+            font-size: 1.4rem;
+            margin-bottom: 2.5rem;
+            opacity: 0.95;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+        .btn {
+            padding: 1.2rem 2.5rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: var(--shadow-xl);
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+        .btn-primary {
+            background: var(--success-gradient);
+            color: white;
+        }
+        .btn-secondary {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255,255,255,0.3);
+        }
+        .btn:hover {
+            transform: translateY(-8px) scale(1.05);
+            box-shadow: 0 30px 40px rgba(0,0,0,0.3);
+        }
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: left 0.6s;
+        }
+        .btn:hover::before {
+            left: 100%;
+        }
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .section {
+            background: var(--glass-effect);
+            margin: 4rem 0;
+            padding: 3.5rem;
+            border-radius: 24px;
+            box-shadow: var(--shadow-xl);
+            position: relative;
+            overflow: hidden;
+        }
+        .section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--primary-gradient);
+        }
+        .section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .login-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 2000;
+            backdrop-filter: blur(10px);
+        }
+        .login-modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .login-box {
+            background: rgba(255,255,255,0.95);
+            padding: 3rem;
+            border-radius: 24px;
+            box-shadow: var(--shadow-xl);
+            max-width: 400px;
+            width: 90%;
+            text-align: center;
+        }
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+        .form-group {
+            margin-bottom: 2rem;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 0.75rem;
+            font-weight: 600;
+            color: var(--dark-color);
+        }
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 1.25rem;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 16px;
+            font-size: 1rem;
+            background: rgba(255,255,255,0.9);
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 4px rgba(90,103,216,0.2);
+            transform: translateY(-2px);
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        .stat-card {
+            background: rgba(255,255,255,0.9);
+            padding: 2rem;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: var(--shadow-lg);
+            transition: transform 0.3s ease;
+        }
+        .stat-card:hover {
+            transform: translateY(-10px);
+        }
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            background: var(--success-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        .feature-card {
+            background: rgba(255,255,255,0.9);
+            padding: 2.5rem;
+            border-radius: 20px;
+            text-align: center;
+            transition: all 0.4s ease;
+            border-top: 4px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+        .feature-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: var(--shadow-xl);
+        }
+        .feature-icon {
+            font-size: 4rem;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1.5rem;
+        }
+        .admin-only {
+            display: none;
+        }
+        .admin-only.active {
+            display: block;
+        }
+        .user-only {
+            display: block;
+        }
+        .user-only.admin-logged-in {
+            display: none;
+        }
+        .live-dashboard {
+            display: grid;
+            grid-template-columns: 2.5fr 1fr;
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+        .stream-window {
+            height: 500px;
+            background: var(--glass-effect);
+            border-radius: 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            font-size: 1.3rem;
+            position: relative;
+            overflow: hidden;
+        }
+        .chat-panel {
+            height: 500px;
+            display: flex;
+            flex-direction: column;
+            background: rgba(255,255,255,0.95);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+        }
+        @media (max-width: 768px) {
+            .container { padding: 0 1rem; }
+            .hero h1 { font-size: 2.5rem; }
+            .form-grid, .live-dashboard { grid-template-columns: 1fr; }
+            .hero-buttons { flex-direction: column; align-items: center; }
+            .section { padding: 2rem 1.5rem; margin: 2rem 0; }
+        }
+    </style>
+</head>
+<body>
+    <div class="animated-bg">
+        <div class="bg-circle"></div>
+        <div class="bg-circle"></div>
+        <div class="bg-circle"></div>
+    </div>
+
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-graduation-cap"></i>
+                    <h1>Educational Webinars & Workshops</h1>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#home"><i class="fas fa-home"></i> Home</a></li>
+                        <li><a href="#" onclick="showAdminLogin()"><i class="fas fa-cogs"></i> Admin</a></li>
+                        <li><a href="#register"><i class="fas fa-user-plus"></i> Register</a></li>
+                        <li><a href="#live"><i class="fas fa-broadcast-tower"></i> Live</a></li>
+                        <li><a href="#resources"><i class="fas fa-folder-open"></i> Resources</a></li>
+                    </ul>
+                </nav>
+                <div id="adminStatus" style="display: none;">
+                    <span style="background: var(--success-gradient); color: white; padding: 0.5rem 1rem; border-radius: 20px; font-weight: 600;">
+                        <i class="fas fa-user-shield"></i> Admin: <span id="adminName"></span>
+                    </span>
+                    <button class="btn" onclick="logoutAdmin()" style="margin-left: 1rem; padding: 0.5rem 1rem; font-size: 0.9rem;">
+                        Logout
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Admin Login Modal -->
+    <div id="adminLoginModal" class="login-modal">
+        <div class="login-box">
+            <h2 style="margin-bottom: 2rem; color: var(--primary-color);">
+                <i class="fas fa-lock"></i> Admin Login
+            </h2>
+            <form id="adminLoginForm">
+                <div class="form-group">
+                    <label><i class="fas fa-user"></i> Admin Username</label>
+                    <input type="text" id="adminUsername" placeholder="Enter username" required>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-lock"></i> Password</label>
+                    <input type="password" id="adminPassword" placeholder="Enter password" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">
+                    <i class="fas fa-sign-in-alt"></i> Login as Admin
+                </button>
+            </form>
+            <p style="margin-top: 1.5rem; opacity: 0.7; font-size: 0.9rem;">
+                Default: <strong>admin</strong> / <strong>admin123</strong>
+            </p>
+        </div>
+    </div>
+
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>🚀 Transform Your Learning Journey</h1>
+            <p class="hero-subtitle">Join thousands of professionals attending live webinars and workshops with seamless registration, HD streaming, and lifetime access to resources.</p>
+            <div class="hero-buttons">
+                <a href="#register" class="btn btn-primary">
+                    <i class="fas fa-user-plus"></i> Register Free Now
+                </a>
+                <button onclick="showAdminLogin()" class="btn btn-secondary">
+                    <i class="fas fa-cog"></i> Admin Panel
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <div class="container">
+        <section class="section" id="admin">
+            <div class="user-only">
+                <h2><i class="fas fa-user-shield"></i> Administrator Access Required</h2>
+                <p style="font-size: 1.2rem; text-align: center; opacity: 0.8;">
+                    Please login as admin to schedule webinars and manage registrations.
+                    <br><strong>Click "Admin Panel" button above</strong>
+                </p>
+            </div>
+            <div class="admin-only active" id="adminPanel">
+                <h2><i class="fas fa-rocket"></i> Admin Control Panel</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number" id="totalWebinars">0</div>
+                        <div><i class="fas fa-calendar-alt"></i> Total Webinars</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="totalRegistrations">0</div>
+                        <div><i class="fas fa-users"></i> Registrations</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="liveCount">47</div>
+                        <div><i class="fas fa-eye"></i> Live Viewers</div>
+                    </div>
+                </div>
+                <div class="form-grid">
+                    <form id="scheduleForm">
+                        <h3 style="grid-column: span 2; text-align: center; margin-bottom: 2rem;">
+                            <i class="fas fa-plus-circle"></i> Schedule New Webinar
+                        </h3>
+                        <div class="form-group">
+                            <label><i class="fas fa-heading"></i> Webinar Title</label>
+                            <input type="text" id="webinarTitle" placeholder="Enter engaging title..." required>
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-calendar"></i> Date & Time</label>
+                            <input type="datetime-local" id="webinarDate" required>
+                        </div>
+                        <div class="form-group" style="grid-column: span 2;">
+                            <label><i class="fas fa-align-left"></i> Description</label>
+                            <textarea id="webinarDesc" rows="4" placeholder="Describe your webinar..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="grid-column: span 2; justify-self: center;">
+                            <i class="fas fa-calendar-plus"></i> ✅ Save & Schedule Webinar
+                        </button>
+                    </form>
+                </div>
+                <div id="webinarsList" class="features-grid"></div>
+                <div id="registrationsList" class="features-grid" style="margin-top: 3rem;"></div>
+            </div>
+        </section>
+
+        <!-- Rest of the sections remain same -->
+        <section class="section" id="register">
+            <h2><i class="fas fa-user-check"></i> Quick Registration</h2>
+            <form id="registrationForm" class="form-grid">
+                <div class="form-group">
+                    <label><i class="fas fa-user"></i> Full Name</label>
+                    <input type="text" id="userName" placeholder="Your full name" required>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-envelope"></i> Email</label>
+                    <input type="email" id="userEmail" placeholder="your@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-phone"></i> Phone (Optional)</label>
+                    <input type="tel" id="userPhone" placeholder="+91 9876543210">
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-list"></i> Select Webinar</label>
+                    <select id="selectWebinar" required>
+                        <option value="">📅 Choose upcoming webinar...</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary" style="grid-column: span 2; justify-self: center;">
+                    <i class="fas fa-paper-plane"></i> Secure Registration
+                </button>
+            </form>
+        </section>
+
+        <section class="section" id="live">
+            <h2><i class="fas fa-play-circle"></i> Live Broadcasting Studio</h2>
+            <div class="live-dashboard">
+                <div class="stream-window">
+                    <i class="fas fa-video" style="font-size: 6rem; margin-bottom: 1.5rem; opacity: 0.8;"></i>
+                    <div style="font-size: 1.5rem; font-weight: 600; margin-bottom: 1rem;">🔴 LIVE NOW</div>
+                    <div>Full HD Stream • 1080p • Low Latency</div>
+                </div>
+                <div class="chat-panel">
+                    <div class="chat-header">
+                        <i class="fas fa-comments"></i> Live Chat (1,247 online)
+                    </div>
+                    <div class="chat-messages" id="chatMessages"></div>
+                    <div class="chat-input-area">
+                        <input type="text" id="messageInput" placeholder="💬 Share your thoughts..." onkeypress="if(event.key==='Enter') sendChatMessage()">
+                        <button onclick="sendChatMessage()" class="btn btn-primary" style="padding: 1rem 1.5rem;">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // Admin authentication system
+        const ADMIN_CREDENTIALS = { username: 'admin', password: 'admin123' };
+        let isAdminLoggedIn = localStorage.getItem('adminLoggedIn') === 'true';
+        let currentAdmin = localStorage.getItem('currentAdmin') || '';
+        
+        let webinars = JSON.parse(localStorage.getItem('webinars')) || [];
+        let registrations = JSON.parse(localStorage.getItem('registrations')) || [];
+        let chatMessages = JSON.parse(localStorage.getItem('chatMessages')) || [];
+
+        // Initialize admin status
+        if (isAdminLoggedIn) {
+            document.getElementById('adminStatus').style.display = 'block';
+            document.getElementById('adminName').textContent = currentAdmin;
+            document.querySelector('.admin-only').classList.add('active');
+            document.querySelector('.user-only').classList.remove('active');
+            document.querySelector('.user-only.admin-logged-in').classList.add('admin-logged-in');
+        }
+
+        function showAdminLogin() {
+            document.getElementById('adminLoginModal').classList.add('active');
+        }
+
+        function hideAdminLogin() {
+            document.getElementById('adminLoginModal').classList.remove('active');
+        }
+
+        function loginAdmin() {
+            const username = document.getElementById('adminUsername').value;
+            const password = document.getElementById('adminPassword').value;
+            
+            if (username === ADMIN_CREDENTIALS.username && password === ADMIN_CREDENTIALS.password) {
+                isAdminLoggedIn = true;
+                currentAdmin = username;
+                localStorage.setItem('adminLoggedIn', 'true');
+                localStorage.setItem('currentAdmin', currentAdmin);
+                
+                document.getElementById('adminStatus').style.display = 'block';
+                document.getElementById('adminName').textContent = currentAdmin;
+                document.querySelector('.admin-only').classList.add('active');
+                document.querySelector('.user-only').classList.remove('active');
+                document.querySelector('.user-only.admin-logged-in').classList.add('admin-logged-in');
+                
+                hideAdminLogin();
+                showNotification('✅ Admin login successful! Welcome back.', 'success');
+                renderWebinars();
+                renderRegistrations();
+                updateStats();
+            } else {
+                showNotification('❌ Invalid credentials!', 'error');
+            }
+        }
+
+        function logoutAdmin() {
+            isAdminLoggedIn = false;
+            localStorage.removeItem('adminLoggedIn');
+            localStorage.removeItem('currentAdmin');
+            
+            document.getElementById('adminStatus').style.display = 'none';
+            document.querySelector('.admin-only').classList.remove('active');
+            document.querySelector('.user-only').classList.add('active');
+            document.querySelector('.user-only.admin-logged-in').classList.remove('admin-logged-in');
+            
+            showNotification('👋 Admin logged out successfully.');
+        }
+
+        document.getElementById('adminLoginForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            loginAdmin();
+        });
+
+        // Close modal when clicking outside
+        document.getElementById('adminLoginModal').addEventListener('click', (e) => {
+            if (e.target.classList.contains('login-modal')) {
+                hideAdminLogin();
+            }
+        });
+
+        // Save all data functions
+        function saveAllData() {
+            localStorage.setItem('webinars', JSON.stringify(webinars));
+            localStorage.setItem('registrations', JSON.stringify(registrations));
+            localStorage.setItem('chatMessages', JSON.stringify(chatMessages));
+        }
+
+        function updateStats() {
+            document.getElementById('totalWebinars').textContent = webinars.length;
+            document.getElementById('totalRegistrations').textContent = registrations.length;
+        }
+
+        function renderWebinars() {
+            const container = document.getElementById('webinarsList');
+            if (webinars.length === 0) {
+                container.innerHTML = '<div class="feature-card" style="grid-column: span 3; text-align: center;"><i class="fas fa-calendar-plus feature-icon"></i><h3>No Webinars Yet</h3><p>Create your first webinar to get started!</p></div>';
+            } else {
+                container.innerHTML = webinars.map(w => `
+                    <div class="feature-card">
+                        <i class="fas fa-calendar-check feature-icon"></i>
+                        <h3>${w.title}</h3>
+                        <div style="color: var(--warning-color); font-weight: 600; margin: 1rem 0;">
+                            📅 ${new Date(w.date).toLocaleString('en-IN')}
+                        </div>
+                        <p>${w.description}</p>
+                        <div style="margin-top: 1.5rem;">
+                            <span style="background: rgba(16,185,129,0.2); padding: 0.75rem 1.5rem; border-radius: 25px; color: #059669; font-weight: 600; display: inline-block;">
+                                ${registrations.filter(r => r.webinarId == w.id).length} Registrations
+                            </span>
+                            <button onclick="deleteWebinar(${w.id})" class="btn" style="background: var(--danger-color); margin-top: 1rem; width: 100%;">
+                                <i class="fas fa-trash"></i> Delete Webinar
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+            updateWebinarSelect();
+        }
+
+        function renderRegistrations() {
+            const container = document.getElementById('registrationsList');
+            if (registrations.length === 0) {
+                container.innerHTML = '<div class="feature-card" style="grid-column: span 3; text-align: center;"><i class="fas fa-users feature-icon"></i><h3>No Registrations Yet</h3></div>';
+            } else {
+                container.innerHTML = registrations.map(r => {
+                    const webinar = webinars.find(w => w.id == r.webinarId);
+                    return `
+                        <div class="feature-card">
+                            <i class="fas fa-user-check feature-icon" style="color: var(--success-color);"></i>
+                            <h3>${r.name}</h3>
+                            <p><i class="fas fa-envelope"></i> ${r.email}</p>
+                            ${r.phone ? `<p><i class="fas fa-phone"></i> ${r.phone}</p>` : ''}
+                            <p style="color: var(--primary-color); font-weight: 600;">
+                                📅 ${webinar ? webinar.title : 'Webinar Deleted'}
+                            </p>
+                            <button onclick="deleteRegistration(${r.id})" class="btn" style="background: var(--danger-color); width: 100%; margin-top: 1rem;">
+                                <i class="fas fa-trash"></i> Remove
+                            </button>
+                        </div>
+                    `;
+                }).join('');
+            }
+        }
+
+        function updateWebinarSelect() {
+            const select = document.getElementById('selectWebinar');
+            select.innerHTML = '<option value="">📅 Choose upcoming webinar...</option>' + 
+                webinars.map(w => `<option value="${w.id}">${w.title} (${new Date(w.date).toLocaleDateString('en-IN')})</option>`).join('');
+        }
+
+        function deleteWebinar(id) {
+            if (confirm('🗑️ Delete this webinar and all its registrations?')) {
+                webinars = webinars.filter(w => w.id !== id);
+                registrations = registrations.filter(r => r.webinarId != id);
+                saveAllData();
+                renderWebinars();
+                renderRegistrations();
+                updateStats();
+                showNotification('✅ Webinar deleted successfully!');
+            }
+        }
+
+        function deleteRegistration(id) {
+            if (confirm('🗑️ Remove this registration?')) {
+                registrations = registrations.filter(r => r.id !== id);
+                saveAllData();
+                renderRegistrations();
+                updateStats();
+                showNotification('✅ Registration removed!');
+            }
+        }
+
+        // Form submissions
+        document.getElementById('scheduleForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            if (!isAdminLoggedIn) {
+                showNotification('❌ Please login as admin first!', 'error');
+                return;
+            }
+            
+            const webinar = {
+                id: Date.now(),
+                title: document.getElementById('webinarTitle').value,
+                date: document.getElementById('webinarDate').value,
+                description: document.getElementById('webinarDesc').value
+            };
+            
+            webinars.unshift(webinar);
+            saveAllData();
+            e.target.reset();
+            renderWebinars();
+            updateStats();
+            showNotification('🎉 Webinar scheduled and SAVED successfully!');
+        });
+
+        document.getElementById('registrationForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const registration = {
+                id: Date.now(),
+                name: document.getElementById('userName').value,
+                email: document.getElementById('userEmail').value,
+                phone: document.getElementById('userPhone').value || '',
+                webinarId: parseInt(document.getElementById('selectWebinar').value)
+            };
+            
+            registrations.push(registration);
+            saveAllData();
+            e.target.reset();
+            updateStats();
+            showNotification('✅ Registration SAVED! Check your email for confirmation.');
+        });
+
+        // Chat functionality
+        function sendChatMessage() {
+            const input = document.getElementById('messageInput');
+            if (input.value.trim()) {
+                const msg = {
+                    id: Date.now(),
+                    text: input.value,
+                    time: new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})
+                };
+                chatMessages.push(msg);
+                saveAllData();
+                renderChat();
+                input.value = '';
+            }
+        }
+
+        function renderChat() {
+            const container = document.getElementById('chatMessages');
+            container.innerHTML = chatMessages.slice(-20).map(msg => `
+                <div style="margin-bottom: 1rem; padding: 1rem; background: white; border-radius: 18px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+                    <div style="font-weight: 600; color: var(--primary-color); font-size: 0.9rem;">You • ${msg.time}</div>
+                    <div>${msg.text}</div>
+                </div>
+            `).join('') || '<div style="opacity: 0.7; text-align: center;">💬 Chat starts when stream begins...</div>';
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function showNotification(message, type = 'success') {
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed; top: 20px; right: 20px; padding: 1.5rem 2rem; 
+                border-radius: 12px; color: white; font-weight: 600; z-index: 1000;
+                box-shadow: var(--shadow-xl); transform: translateX(400px);
+                background: ${type === 'success' ? 'linear-gradient(135deg, #10b981, #059669)' : '#f56565'};
+            `;
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            setTimeout(() => notification.style.transform = 'translateX(0)', 100);
+            setTimeout(() => {
+                notification.style.transform = 'translateX(400px)';
+                setTimeout(() => document.body.removeChild(notification), 300);
+            }, 4000);
+        }
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+
+        // Initialize
+        renderWebinars();
+        renderRegistrations();
+        renderChat();
+        updateStats();
+    </script>
+</body>
+</html>
